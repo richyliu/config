@@ -267,6 +267,7 @@ set statusline+=%0*\ %3p%%\ %l\/%L\ ln:%3c\               " Line and column numb
 
 " Clipboard {{{1
 if has('clipboard_provider') && exists('+clipmethod')
+      \ && !empty(globpath(&packpath, 'pack/*/opt/osc52', 1))
   let g:osc52_force_avail = 1
   let g:osc52_disable_paste = 1
   packadd osc52
