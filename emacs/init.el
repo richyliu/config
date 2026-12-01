@@ -562,6 +562,24 @@ With non-nil prefix INCLUDE-ROOT, also include the project's root."
     "C-f" #'evil-normal-state)
   (evil-mode 1)
   (evil-define-key 'normal help-mode-map (kbd "TAB") #'forward-button)
+
+  (setq select-enable-clipboard nil)
+
+  (evil-define-operator my/evil-yank-to-system (beg end type)
+    "Yank text and send it to the system clipboard via OSC 52."
+    :move-point nil
+    :repeat nil
+    (interactive "<R>")
+    (let ((interprogram-cut-function
+           (lambda (text)
+             (send-string-to-terminal
+              (concat "\e]52;c;"
+                      (base64-encode-string
+                       (encode-coding-string text 'utf-8) t)
+                      "\a")))))
+      (evil-yank beg end type)))
+
+  (leader-def "y" #'my/evil-yank-to-system)
   )
 
 (use-package evil-collection
