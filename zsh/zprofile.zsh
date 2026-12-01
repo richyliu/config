@@ -15,9 +15,6 @@ export PATH="$HOME/.local/bin:$PATH"
 # GPG password popup config
 export GPG_TTY=`tty`
 
-# Use neovim as the default editor
-export EDITOR=nvim
-
 export HOMEBREW_NO_AUTO_UPDATE=1
 
 # Load homebrew autocompletion

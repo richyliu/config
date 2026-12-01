@@ -71,10 +71,6 @@ vterm_prompt_end() {
 setopt PROMPT_SUBST
 PROMPT=$PROMPT'%{$(vterm_prompt_end)%}'
 
-. "$HOME/.atuin/bin/env"
-
-eval "$(atuin init zsh --disable-up-arrow)"
-
 # bun completions
 [ -s "/Users/richard/.bun/_bun" ] && source "/Users/richard/.bun/_bun"
 
@@ -88,3 +84,5 @@ export PATH="/Users/richard/.antigravity/antigravity/bin:$PATH"
 
 # Added by Antigravity CLI installer
 export PATH="/Users/richard/.local/bin:$PATH"
+
+alias codex="codex --profile common"
